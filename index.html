@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DomesticMatch - Connect Employers with Domestic Workers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        'primary-dark': '#4a49b8',
+                        'primary-light': '#7e7de6',
+                    },
+                },
+            },
+        }
+    </script>
+    <link href="style.css" rel="stylesheet">
+    <style>
+     
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .job-card:hover, .profile-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(124, 197, 140, 0.1), 0 4px 6px -2px rgba(19, 12, 87, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 min-h-screen">
+    <header class="bg-white dark:bg-gray-800 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="ri-home-heart-fill text-primary dark:text-primary-light text-3xl mr-2"></i>
+                <h1 class="text-xl font-bold text-primary dark:text-primary-light">JOBELLA</h1>
+            </div>
+            <nav class="hidden md:flex space-x-4">
+                <button id="home-nav" class="px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium">Home</button>
+                <button id="jobs-nav" class="px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium">Jobs</button>
+                <button id="connection-nav" class="px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium">Connections</button>
+                <button id="post-job-nav" class="px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium hidden">Post Job</button>
+            </nav>
+            <div class="flex items-center">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="ri-sun-line dark:hidden text-gray-600 text-xl"></i>
+                    <i class="ri-moon-line hidden dark:block text-gray-300 text-xl"></i>
+                </button>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="ri-menu-line text-gray-600 dark:text-gray-300 text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden px-4 py-2 pb-4 bg-white dark:bg-gray-800 shadow-inner">
+            <button id="home-nav-mobile" class="block w-full text-left px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium">Home</button>
+            <button id="jobs-nav-mobile" class="block w-full text-left px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium">Jobs</button>
+            <button id="connection-nav-mobile" class="block w-full text-left px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium">Connections</button>
+            <button id="post-job-nav-mobile" class="block w-full text-left px-3 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium hidden">Post Job</button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Page -->
+        <div id="home-page" class="page active animate-fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">JOBELLA</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    "Jobella -- Where Talent Meets Opportunity.""Find Talent. Find Work. Find Your Future."
+
+                    "Your Next Hire or Job Starts with Jobella."
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 max-w-4xl mx-auto">
+                <div class="flex-1 bg-white dark:bg-gray-800 rounded-xl shadow-md p-8 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-16 h-16 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center">
+                            <i class="ri-user-star-line text-primary text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-4">I'm an Employer</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-center mb-6">
+                        Post job you have  and find qualified domestic workers for your home.
+                    </p>
+                    <button id="employer-select" class="w-full py-3 px-4 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-colors">
+                        Continue as Employer or Boss!
+                    </button>
+                </div>
+
+                <div class="flex-1 bg-white dark:bg-gray-800 rounded-xl shadow-md p-8 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-16 h-16 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center">
+                            <i class="ri-user-search-line text-primary text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text here if you are one">I'm finding out job as Worker</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-center mb-6">
+                        Create a profile and find job opportunities in households.
+                    </p>
+                    <button id="worker-select" class="w-full py-3 px-4 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-colors">
+                        Continue as Worker
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-center mb-6">How It Works</h3>
+                <p>this app is developed to help the unemployed people to reduce over unemployment in our  World and our country in general</br> 
+                        </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="text-center">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                            <span class="text-primary font-bold">JOBELLA</br> 
+                        </span>
+                          
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Employer Registration Page -->
+        <div id="employer-registration-page" class="page animate-fade-in">
+            <div class="max-w-2xl mx-auto">
+                <div class="mb-6 flex items-center">
+                    <button id="back-to-home" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 mr-2">
+                        <i class="ri-arrow-left-line text-gray-600 dark:text-gray-300 text-xl"></i>
+                    </button>
+                    <h2 class="text-2xl font-bold">Employer Registration</h2>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-8">
+                    <form id="employer-registration-form" class="space-y-4">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="employer-first-name" class="just write your names">First Name</label>
+                                <input type="text" id="employer-first-name" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                            </div>
+                            <div>
+                                <label for="employer-last-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Last Name</label>
+                                <input type="text" id="employer-last-name" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="employer-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>
+                            <input type="email" id="employer-email" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                        </div>
+                        
+                        <div>
+                            <label for="employer-phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone Number</label>
+                            <input type="tel" id="employer-phone" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                        </div>
+                        
+                        <div>
+                            <label for="employer-location" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Location</label>
+                            <input type="text" id="employer-location" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                        </div>
+                        
+                        <div>
+                            <label for="employer-address" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Address</label>
+                            <textarea id="employer-address" rows="2" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required></textarea>
+                        </div>
+                        
+                        <div>
+                            <label for="employer-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                            <input type="password" id="employer-password" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                        </div>
+                        
+                        <div>
+                            <label for="employer-confirm-password" class="confirm your password to make it strong">Confirm Password</label>
+                            <input type="password" id="employer-confirm-password" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="employer-terms" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" required>
+                            <label for="employer-terms" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                                I agree to the <a href="#" class="text-primary hover:text-primary-dark dark:text-primary-light">Terms and Conditions</a>
+                            </label>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button type="submit" id="employer-register-btn" class="w-full py-3 px-4 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-colors">
+                                Register as Employer
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Worker Registration Page -->
+        <div id="worker-registration-page" class="page animate-fade-in">
+            <div class="max-w-2xl mx-auto">
+                <div class="mb-6 flex items-center">
+                    <button id="back-to-home-worker" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 mr-2">
+                        <i class="ri-arrow-left-line text-gray-600 dark:text-gray-300 text-xl"></i>
+                    </button>
+                    <h2 class="text-2xl font-bold">Worker Registration</h2>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-8">
+                    <form id="worker-registration-form" class="space-y-4">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="worker-first-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">First Name</label>
+                                <input type="text" id="worker-first-name" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                            </div>
+                            <div>
+                                <label for="worker-last-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Last Name</label>
+                                <input type="text" id="worker-last-name" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base        " required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="worker-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>
+                            <input type="email" id="worker-email" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                        </div>
+                        
+                        <div>
+                            <label for="worker-phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone Number</label>
+                            <input type="tel" id="worker-phone" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                        </div>
+                        
+                        <div>
+                            <label for="worker-location" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Location</label>
+                            <input type="text" id="worker-location" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                        </div>
+                        
+                        <div>
+                            <label for="worker-skills" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Skills (Separate with commas)</label>
+                            <input type="text" id="worker-skills" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" placeholder="e.g. Cooking, Cleaning, Childcare">
+                        </div>
+                        
+                        <div>
+                            <label for="worker-type" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Work Type</label>
+                            <select id="worker-type" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                                <option value="">Select Work Type</option>
+                                <option value="full-time">Full-time</option>
+                                <option value="part-time">Part-time</option>
+                                <option value="live-in">Live-in</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="worker-about" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">About Yourself</label>
+                            <textarea id="worker-about" rows="3" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" placeholder="Tell employers about your experience, skills, and what makes you unique."></textarea>
+                        </div>
+                        
+                        <div>
+                            <label for="worker-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                            <input type="password" id="worker-password" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                        </div>
+                        
+                        <div>
+                            <label for="worker-confirm-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirm Password</label>
+                            <input type="password" id="worker-confirm-password" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="worker-terms" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" required>
+                            <label for="worker-terms" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">
+                                I agree to the <a href="#" class="text-primary hover:text-primary-dark dark:text-primary-light">Terms and Conditions</a>
+                            </label>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button type="submit" id="worker-register-btn" class="w-full py-3 px-4 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-colors">
+                                Register as Worker
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Post Job Page -->
+        <div id="post-job-page" class="page animate-fade-in">
+            <div class="max-w-2xl mx-auto">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold">Post a New Job</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Create a job listing to find domestic workers that match your needs.</p>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-8">
+                    <form id="post-job-form" class="space-y-4">
+                        <div>
+                            <label for="job-title" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Job Title</label>
+                            <input type="text" id="job-title" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required placeholder="e.g. Full-time Housekeeper">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="job-type" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Job Type</label>
+                                <select id="job-type" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                                    <option value="">Select Job Type</option>
+                                    <option value="Housekeeping">Housekeeping</option>
+                                    <option value="Childcare">Childcare</option>
+                                    <option value="Elderly Care">Elderly Care</option>
+                                    <option value="Cooking">Cooking</option>
+                                    <option value="Gardening">Gardening</option>
+                                    <option value="Pet Care">Pet Care</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="time-commitment" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Time Commitment</label>
+                                <select id="time-commitment" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                                    <option value="">Select Time Commitment</option>
+                                    <option value="Full-time">Full-time</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Live-in">Live-in</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="job-location" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Location</label>
+                                <input type="text" id="job-location" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required>
+                            </div>
+                            <div>
+                                <label for="salary-range" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Salary/Rate</label>
+                                <input type="text" id="salary-range" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required placeholder="e.g. $25-30/hour or $3,500/month">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="job-description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Job Description</label>
+                            <textarea id="job-description" rows="4" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" required placeholder="Describe the job responsibilities, duties and any specific requirements..."></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Requirements</label>
+                            <div class="space-y-2" id="requirements-container">
+                                <div class="flex items-center">
+                                    <input type="text" class="requirement-input w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" placeholder="e.g. 3+ years experience">
+                                </div>
+                            </div>
+                            <button type="button" id="add-requirement" class="mt-2 text-primary dark:text-primary-light flex items-center">
+                                <i class="ri-add-line mr-1"></i> Add Requirement
+                            </button>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button type="submit" id="submit-job" class="w-full py-3 px-4 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-colors">
+                                Post Job
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Jobs Page -->
+        <div id="jobs-page" class="page animate-fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-6">Available Job Types</h2>
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button class="job-type-filter bg-primary/10 dark:bg-primary/20 hover:bg-primary/20 dark:hover:bg-primary/30 text-primary dark:text-primary-light px-4 py-2 rounded-full text-sm font-medium active">All Jobs</button>
+                    <button class="job-type-filter bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 px-4 py-2 rounded-full text-sm font-medium">Housekeeping</button>
+                    <button class="job-type-filter bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 px-4 py-2 rounded-full text-sm font-medium">Childcare</button>
+                    <button class="job-type-filter bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 px-4 py-2 rounded-full text-sm font-medium">Elderly Care</button>
+                    <button class="job-type-filter bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 px-4 py-2 rounded-full text-sm font-medium">Cooking</button>
+                    <button class="job-type-filter bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 px-4 py-2 rounded-full text-sm font-medium">Gardening</button>
+                    <button class="job-type-filter bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 px-4 py-2 rounded-full text-sm font-medium">Pet Care</button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div class="relative w-full sm:w-64">
+                        <input 
+                            type="text" 
+                            id="job-search" 
+                            placeholder="Search jobs..." 
+                            class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base"
+                        >
+                        <i class="ri-search-line absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    <div class="w-full sm:w-auto flex gap-2">
+                        <select id="location-filter" class="border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base">
+                            <option value="">All Locations</option>
+                            <option value="Kigali">kigali</option>
+                            <option value="musanze">Musanze</option>
+                            <option value="Gasabo">Gasabo</option>
+                            <option value="Nyarugenge">Nyarugenge</option>
+                            <option value="Kicukiro">Kicukiro</option>
+                            <option value="Huye">Huye</option>
+                            <option value="Gisenyi">Gisenyi</option>
+                        </select>
+                        <select id="time-filter" class="border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base">
+                            <option value="">All Time</option>
+                            <option value="full-time">Full-time</option>
+                            <option value="part-time">Part-time</option>
+                            <option value="live-in">Live-in</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="jobs-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Jobs will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Connection Page -->
+        <div id="connection-page" class="page animate-fade-in">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-2">Your Connections</h2>
+                <p class="text-gray-600 dark:text-gray-400">View and manage your connections with employers or workers.</p>
+            </div>
+
+            <div id="no-connections" class="text-center py-16 hidden">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                    <i class="ri-user-add-line text-gray-400 text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">No Connections Yet</h3>
+                <p class="text-gray-600 dark:text-gray-400 max-w-md mx-auto mb-6">
+                    You haven't connected with any employers or workers yet. Start browsing jobs or profiles to make connections.
+                </p>
+                <button id="browse-jobs-btn" class="px-6 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-colors">
+                    Browse Jobs
+                </button>
+            </div>
+
+            <div id="connection-details" class="hidden">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
+                    <div class="p-6 sm:p-8">
+                        <div class="flex flex-col sm:flex-row gap-6">
+                            <div class="w-full sm:w-1/3">
+                                <div id="connection-profile" class="flex flex-col items-center">
+                                    <div class="w-24 h-24 bg-gray-200 dark:bg-gray-700 rounded-full mb-4 overflow-hidden">
+                                        <img id="connection-img" src="" alt="Profile" class="w-full h-full object-cover">
+                                    </div>
+                                    <h3 id="connection-name" class="text-xl font-semibold mb-1"></h3>
+                                    <p id="connection-position" class="text-gray-600 dark:text-gray-400 mb-3"></p>
+                                    <div class="flex gap-2 mb-4">
+                                        <span id="connection-location" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                                            <i class="ri-map-pin-line mr-1"></i>
+                                            Location
+                                        </span>
+                                        <span id="connection-type" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 dark:bg-primary/20 text-primary dark:text-primary-light">
+                                            Type
+                                        </span>
+                                    </div>
+                                    <div class="w-full flex gap-2">
+                                        <button id="message-btn" class="flex-1 px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-colors flex items-center justify-center">
+                                            <i class="ri-message-3-line mr-1.5"></i> Message
+                                        </button>
+                                        <button id="call-btn" class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg font-medium transition-colors flex items-center justify-center">
+                                            <i class="ri-phone-line mr-1.5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-full sm:w-2/3">
+                                <div class="mb-6">
+                                    <h4 class="text-lg font-semibold mb-3">About</h4>
+                                    <p id="connection-about" class="text-gray-600 dark:text-gray-400"></p>
+                                </div>
+                                <div class="mb-6">
+                                    <h4 class="text-lg font-semibold mb-3">Skills & Experience</h4>
+                                    <div id="connection-skills" class="flex flex-wrap gap-2"></div>
+                                </div>
+                                <div class="mb-6">
+                                    <h4 class="text-lg font-semibold mb-3">Work Schedule</h4>
+                                    <div id="connection-schedule" class="grid grid-cols-2 md:grid-cols-3 gap-3"></div>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold mb-3">Compensation</h4>
+                                    <p id="connection-compensation" class="text-gray-600 dark:text-gray-400"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-xl font-semibold mb-4">Messages</h3>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+                        <div id="chat-container" class="mb-4 max-h-80 overflow-y-auto space-y-4"></div>
+                        <div class="flex gap-2">
+                            <input 
+                                type="text" 
+                                id="message-input" 
+                                placeholder="Type your message..." 
+                                class="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base"
+                            >
+                            <button id="send-message" class="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-colors flex items-center justify-center">
+                                <i class="ri-send-plane-fill mr-1.5"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-600 dark:text-gray-400 text-sm">
+                © 2025 Jobella. Developed & designed by Ish.Prince.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal for job application -->
+    <div id="application-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">Apply for Job</h3>
+                <button id="close-modal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                    <i class="ri-close-line text-2xl"></i>
+                </button>
+            </div>
+            <div class="mb-4">
+                <h4 id="modal-job-title" class="font-semibold mb-1"></h4>
+                <p id="modal-job-employer" class="text-gray-600 dark:text-gray-400 text-sm"></p>
+            </div>
+            <div class="mb-4">
+                <label for="application-message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    Introduction Message
+                </label>
+                <textarea 
+                    id="application-message" 
+                    rows="4" 
+                    placeholder="Introduce yourself and explain why you're a good fit for this position..." 
+                    class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base"
+                ></textarea>
+            </div>
+            <div class="mb-4">
+                <label for="availability" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    Availability
+                </label>
+                <select 
+                    id="availability" 
+                    class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base"
+                >
+                    <option value="immediately">Immediately</option>
+                    <option value="one-week">Within 1 week</option>
+                    <option value="two-weeks">Within 2 weeks</option>
+                    <option value="one-month">Within 1 month</option>
+                </select>
+            </div>
+            <div class="flex justify-end gap-3">
+                <button id="cancel-application" class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg font-medium transition-colors">
+                    Cancel
+                </button>
+                <button id="submit-application" class="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-colors">
+                    Submit Application
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check for dark mode preference
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        
+        // Listen for changes in color scheme preference
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Sample data - in a real application this would come from a database
+        const jobsData = [
+            {
+                id: 1,
+                title: "Full-time Housekeeper",
+                type: "Housekeeping",
+                location: "New York",
+                timeCommitment: "Full-time",
+                salary: "$25-30/hour",
+                employer: {
+                    name: "John & Lisa kabatesi",
+                    rating: 4.8,
+                    reviews: 12
+                },
+                description: "Looking for an experienced housekeeper for our family home in Upper East Side. Duties include cleaning, laundry, and occasional meal preparation.",
+                requirements: ["3+ years experience", "References required", "Detail-oriented"],
+                posted: "2 days ago"
+            },
+            {
+                id: 2,
+                title: "Part-time Nanny",
+                type: "Childcare",
+                location: "Musanze",
+                timeCommitment: "Part-time",
+                salary: "$95.65-24/hour",
+                employer: {
+                    name: "joze Mutabazi",
+                    rating: 4.9,
+                    reviews: 8
+                },
+                description: "Seeking a caring nanny for our 3-year-old twins on weekday afternoons (3-7pm). Must be energetic, patient and have childcare experience.",
+                requirements: ["Experience with toddlers", "CPR certified", "Reliable transportation"],
+                posted: "3 days ago"
+            },
+            {
+                id: 3,
+                title: "Live-in Elderly Caregiver",
+                type: "Elderly Care",
+                location: "Huye",
+                timeCommitment: "Live-in",
+                salary: "$300/month",
+                employer: {
+                    name: "Michael Karangwa",
+                    rating: 4.7,
+                    reviews: 5
+                },
+                description: "Looking for a compassionate caregiver for my 78-year-old mother. Duties include medication management, meal preparation, light housekeeping, and companionship.",
+                requirements: ["Certified caregiver", "Experience with seniors", "Valid driver's license"],
+                posted: "1 week ago"
+            },
+            {
+                id: 4,
+                title: "Family Chef",
+                type: "Cooking",
+                location: "Kicukiro",
+                timeCommitment: "Full time",
+                salary: "$154/hour",
+                employer: {
+                    name: "David & Nicole Uwase",
+                    rating: 4.6,
+                    reviews: 9
+                },
+                description: "Seeking a skilled chef for our family of four. Need someone to prepare healthy meals 3 times a week. Focus on organic, nutritious meals with some dietary restrictions.",
+                requirements: ["Culinary training", "Experience with dietary restrictions", "Creative menu planning"],
+                posted: "5 days ago"
+            },
+            {
+                id: 5,
+                title: "Gardener & Property Maintenance",
+                type: "Gardening",
+                location: "Gasabo",
+                timeCommitment: "Part-time",
+                salary: "$35-25/hour",
+                employer: {
+                    name: "Ishimwe Johnson",
+                    rating: 4.5,
+                    reviews: 7
+                },
+                description: "Looking for experienced gardener for regular maintenance of our property. Tasks include lawn care, plant maintenance, seasonal planting and general outdoor upkeep.",
+                requirements: ["Landscaping experience", "Knowledge of plants", "Own transportation"],
+                posted: "4 days ago"
+            },
+            {
+                id: 6,
+                title: "Pet Sitter & Dog Walker",
+                type: "Pet Care",
+                location: "Nyarugenge",
+                timeCommitment: "Part-time",
+                salary: "$156.09-22/hour",
+                employer: {
+                    name: "Jennifer Morris",
+                    rating: 4.9,
+                    reviews: 0
+                },
+                description: "Need someone to care for our two dogs while we're at work. Includes daily walks, feeding, and companionship from 9am-5pm weekdays.",
+                requirements: ["Experience with dogs", "Physically active", "Pet first aid knowledge"],
+                posted: "1 day ago"
+            }
+        ];
+
+        const workersData = [
+            {
+                id: 1,
+                name: "Maria Hernandez",
+                position: "Professional Housekeeper",
+                location: "Kicukiro",
+                type: "Full-time",
+                image: "https://i.imgur.com/6SQpku5.jpg",
+                about: "Experienced housekeeper with 7+ years working in high-end homes and estates. Specialized in detailed cleaning, laundry management, and household organization. Known for attention to detail and reliability.",
+                skills: ["Deep Cleaning", "Laundry & Ironing", "Organization", "Silver Polishing", "Carpet Care"],
+                schedule: {
+                    monday: "8am - 6pm",
+                    tuesday: "8am - 6pm",
+                    wednesday: "8am - 6pm",
+                    thursday: "8am - 6pm",
+                    friday: "8am - 6pm",
+                    saturday: "Not Available",
+                    sunday: "Not Available"
+                },
+                compensation: "Hourly rate: $25-30/hour, or $3,800-4,200/month full-time"
+            },
+            {
+                id: 2,
+                name: "James Mugwaneza",
+                position: "Professional Chef & Nutritionist",
+                location: "Gasabo",
+                type: "Part-time",
+                image: "https://i.imgur.com/8MZVd9L.jpg",
+                about: "Culinary school graduate with 5 years experience as a private chef. Specializing in healthy, organic cuisine with expertise in various dietary needs including keto, paleo, and vegan options.",
+                skills: ["Meal Planning", "Dietary Restrictions", "Gourmet Cooking", "Baking", "Menu Development"],
+                schedule: {
+                    monday: "Available evenings",
+                    tuesday: "Full availability",
+                    wednesday: "Available evenings",
+                    thursday: "Full availability",
+                    friday: "Available evenings",
+                    saturday: "Full availability",
+                    sunday: "Not Available"
+                },
+                compensation: "Hourly rate: $35-45/hour, or meal prep packages starting at $300/week"
+            },
+            {
+                id: 3,
+                name: "Elena Muhirwa",
+                position: "Nanny & Child Development Specialist",
+                location: "Nyarugenge",
+                type: "Full-time",
+                image: "https://i.imgur.com/RjS0iRl.jpg",
+                about: "Certified early childhood educator with 8 years of nanny experience. Focuses on educational activities, emotional development, and creating structured routines for children of all ages.",
+                skills: ["Infant Care", "Educational Activities", "Behavior Management", "First Aid Certified", "Multilingual (English/Spanish)"],
+                schedule: {
+                    monday: "7am - 7pm",
+                    tuesday: "7am - 7pm", 
+                    wednesday: "7am - 7pm",
+                    thursday: "7am - 7pm",
+                    friday: "7am - 7pm",
+                    saturday: "Available upon request",
+                    sunday: "Not Available"
+                },
+                compensation: "Monthly salary: $4,000-4,500 full-time, includes paid holidays and 2 weeks vacation"
+            }
+        ];
+
+        // DOM elements
+        const pages = {
+            home: document.getElementById('home-page'),
+            employer_registration: document.getElementById('employer-registration-page'),
+            worker_registration: document.getElementById('worker-registration-page'),
+            jobs: document.getElementById('jobs-page'),
+            connection: document.getElementById('connection-page'),
+            post_job: document.getElementById('post-job-page')
+        };
+        
+        const navButtons = {
+            home: [document.getElementById('home-nav'), document.getElementById('home-nav-mobile')],
+            jobs: [document.getElementById('jobs-nav'), document.getElementById('jobs-nav-mobile')],
+            connection: [document.getElementById('connection-nav'), document.getElementById('connection-nav-mobile')],
+            post_job: [document.getElementById('post-job-nav'), document.getElementById('post-job-nav-mobile')]
+        };
+        
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const themeToggle = document.getElementById('theme-toggle');
+        const jobsContainer = document.getElementById('jobs-container');
+        const applicationModal = document.getElementById('application-modal');
+        const closeModal = document.getElementById('close-modal');
+        const cancelApplication = document.getElementById('cancel-application');
+        const submitApplication = document.getElementById('submit-application');
+        const browseJobsBtn = document.getElementById('browse-jobs-btn');
+        const noConnections = document.getElementById('no-connections');
+        const connectionDetails = document.getElementById('connection-details');
+        const messageInput = document.getElementById('message-input');
+        const sendMessage = document.getElementById('send-message');
+        const chatContainer = document.getElementById('chat-container');
+        const backToHome = document.getElementById('back-to-home');
+        const backToHomeWorker = document.getElementById('back-to-home-worker');
+        const addRequirementBtn = document.getElementById('add-requirement');
+        
+        // Role selection buttons
+        const employerSelect = document.getElementById('employer-select');
+        const workerSelect = document.getElementById('worker-select');
+        
+        // Registration form buttons
+        const employerRegisterBtn = document.getElementById('employer-register-btn');
+        const workerRegisterBtn = document.getElementById('worker-register-btn');
+        
+        // Job post form button
+        const submitJobBtn = document.getElementById('submit-job');
+        
+        // Job type filter buttons
+        const jobTypeFilters = document.querySelectorAll('.job-type-filter');
+        
+        // Current user state
+        let currentUserType = null; // 'employer' or 'worker'
+        let currentConnection = null;
+        let isRegistered = false;
+        
+        // Navigation functions
+        function showPage(pageId) {
+            Object.values(pages).forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            pages[pageId].classList.add('active');
+            
+            // Update navigation buttons
+            Object.entries(navButtons).forEach(([navId, buttons]) => {
+                buttons.forEach(button => {
+                    if (button) {
+                        if (navId === pageId) {
+                            button.classList.add('font-semibold', 'text-primary', 'dark:text-primary-light');
+                        } else {
+                            button.classList.remove('font-semibold', 'text-primary', 'dark:text-primary-light');
+                        }
+                    }
+                });
+            });
+            
+            // Show/hide Post Job navigation based on user type
+            if (currentUserType === 'employer' && isRegistered) {
+                navButtons.post_job.forEach(button => {
+                    if (button) button.classList.remove('hidden');
+                });
+            } else {
+                navButtons.post_job.forEach(button => {
+                    if (button) button.classList.add('hidden');
+                });
+            }
+            
+            // Hide mobile menu after navigation
+            mobileMenu.classList.add('hidden');
+        }
+        
+        // Initialize job listings
+        function renderJobs(jobs) {
+            jobsContainer.innerHTML = '';
+            
+            if (jobs.length === 0) {
+                jobsContainer.innerHTML = `
+                    <div class="col-span-full text-center py-16">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                            <i class="ri-search-line text-gray-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">No jobs found</h3>
+                        <p class="text-gray-600 dark:text-gray-400 max-w-md mx-auto">
+                            Try adjusting your filters or search terms to find more jobs.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            
+            jobs.forEach(job => {
+                const jobCard = document.createElement('div');
+                jobCard.className = 'job-card bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700 transition-all duration-300';
+                jobCard.innerHTML = `
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-lg font-semibold">${job.title}</h3>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">${job.posted}</span>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <span class="text-gray-600 dark:text-gray-400 text-sm">${job.employer.name}</span>
+                            <div class="ml-auto flex items-center">
+                                <i class="ri-star-fill text-yellow-400 mr-1 text-sm"></i>
+                                <span class="text-gray-700 dark:text-gray-300 text-sm">${job.employer.rating}</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-xs ml-1">(${job.employer.reviews})</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 dark:bg-primary/20 text-primary dark:text-primary-light">
+                                ${job.type}
+                            </span>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                                <i class="ri-map-pin-line mr-1"></i>
+                                ${job.location}
+                            </span>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+                                ${job.timeCommitment}
+                            </span>
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-3">${job.description}</p>
+                        <div class="mb-4">
+                            <div class="text-sm font-medium mb-2">Requirements:</div>
+                            <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1 pl-5">
+                                ${job.requirements.map(req => `<li class="list-disc">${req}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="text-primary dark:text-primary-light font-semibold">${job.salary}</div>
+                            <button class="apply-job-btn px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-colors" data-job-id="${job.id}">
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+                jobsContainer.appendChild(jobCard);
+                
+                // Add event listener to apply button
+                const applyBtn = jobCard.querySelector('.apply-job-btn');
+                applyBtn.addEventListener('click', () => {
+                    if (!isRegistered && currentUserType === 'worker') {
+                        alert('Please complete your registration first to apply for jobs.');
+                        showPage('worker_registration');
+                        return;
+                    }
+                    
+                    const job = jobsData.find(j => j.id === parseInt(applyBtn.dataset.jobId));
+                    openApplicationModal(job);
+                });
+            });
+        }
+
+        // Initialize connection details
+        function showConnectionDetails(person) {
+            currentConnection = person;
+            noConnections.classList.add('hidden');
+            connectionDetails.classList.remove('hidden');
+            
+            // Profile details
+            document.getElementById('connection-img').src = person.image;
+            document.getElementById('connection-name').textContent = person.name;
+            document.getElementById('connection-position').textContent = person.position;
+            document.getElementById('connection-location').innerHTML = `<i class="ri-map-pin-line mr-1"></i>${person.location}`;
+            document.getElementById('connection-type').textContent = person.type;
+            document.getElementById('connection-about').textContent = person.about;
+            
+            // Skills
+            const skillsContainer = document.getElementById('connection-skills');
+            skillsContainer.innerHTML = '';
+            person.skills.forEach(skill => {
+                const skillBadge = document.createElement('span');
+                skillBadge.className = 'inline-flex items-center px-2.5 py-1.5 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200';
+                skillBadge.textContent = skill;
+                skillsContainer.appendChild(skillBadge);
+            });
+            
+            // Schedule
+            const scheduleContainer = document.getElementById('connection-schedule');
+            scheduleContainer.innerHTML = '';
+            Object.entries(person.schedule).forEach(([day, hours]) => {
+                const scheduleItem = document.createElement('div');
+                scheduleItem.className = 'text-sm';
+                scheduleItem.innerHTML = `
+                    <div class="font-medium capitalize">${day}</div>
+                    <div class="text-gray-600 dark:text-gray-400">${hours}</div>
+                `;
+                scheduleContainer.appendChild(scheduleItem);
+            });
+            
+            // Compensation
+            document.getElementById('connection-compensation').textContent = person.compensation;
+            
+            // Reset chat
+            chatContainer.innerHTML = '';
+            const welcomeMessage = document.createElement('div');
+            welcomeMessage.className = 'flex items-start gap-3';
+            welcomeMessage.innerHTML = `
+                <div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+                    <img src="${person.image}" alt="${person.name}" class="w-full h-full object-cover">
+                </div>
+                <div class="bg-gray-100 dark:bg-gray-700 rounded-lg px-4 py-2 max-w-[80%]">
+                    <p class="text-sm">Hi there! Thanks for connecting with me. Feel free to ask any questions about my services or availability.</p>
+                    <span class="text-xs text-gray-500 dark:text-gray-400 mt-1 block">10:30 AM</span>
+                </div>
+            `;
+            chatContainer.appendChild(welcomeMessage);
+        }
+        
+        // Application modal
+        function openApplicationModal(job) {
+            applicationModal.classList.remove('hidden');
+            document.getElementById('modal-job-title').textContent = job.title;
+            document.getElementById('modal-job-employer').textContent = `Employer: ${job.employer.name}`;
+        }
+        
+        function closeApplicationModal() {
+            applicationModal.classList.add('hidden');
+            document.getElementById('application-message').value = '';
+        }
+
+        // Add requirement field to job posting form
+        function addRequirementField() {
+            const requirementsContainer = document.getElementById('requirements-container');
+            const newField = document.createElement('div');
+            newField.className = 'flex items-center';
+            newField.innerHTML = `
+                <input type="text" class="requirement-input w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary-light text-base" placeholder="e.g. Professional certification">
+                <button type="button" class="remove-requirement p-2 text-gray-400 hover:text-red-500">
+                    <i class="ri-delete-bin-line"></i>
+                </button>
+            `;
+            requirementsContainer.appendChild(newField);
+            
+            // Add event listener to remove button
+            const removeBtn = newField.querySelector('.remove-requirement');
+            removeBtn.addEventListener('click', () => {
+                newField.remove();
+            });
+        }
+        
+        // Event Listeners
+        // Navigation
+        Object.entries(navButtons).forEach(([pageId, buttons]) => {
+            buttons.forEach(button => {
+                if (button) {
+                    button.addEventListener('click', () => showPage(pageId));
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Theme toggle
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+        
+        // Role selection
+        employerSelect.addEventListener('click', () => {
+            currentUserType = 'employer';
+            showPage('employer_registration');
+        });
+        
+        workerSelect.addEventListener('click', () => {
+            currentUserType = 'worker';
+            showPage('worker_registration');
+        });
+        
+        // Back buttons
+        backToHome.addEventListener('click', () => {
+            showPage('home');
+        });
+        
+        backToHomeWorker.addEventListener('click', () => {
+            showPage('home');
+        });
+        
+        // Registration form submissions
+        employerRegisterBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // In a real app, validate the form and send data to a server
+            const firstName = document.getElementById('employer-first-name').value;
+            const lastName = document.getElementById('employer-last-name').value;
+            
+            if (!firstName || !lastName) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            isRegistered = true;
+            currentUserType = 'employer';
+            
+            // Show Post Job navigation
+            navButtons.post_job.forEach(button => {
+                if (button) button.classList.remove('hidden');
+            });
+            
+            // Redirect to post job page
+            showPage('post_job');
+        });
+        
+        workerRegisterBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // In a real app, validate the form and send data to a server
+            const firstName = document.getElementById('worker-first-name').value;
+            const lastName = document.getElementById('worker-last-name').value;
+            
+            if (!firstName || !lastName) {
+                alert('Please fill in all required fields ');
+                return;
+            }
+            
+            isRegistered = true;
+            currentUserType = 'worker';
+            
+            // Redirect to jobs page
+            showPage('jobs');
+        });
+        
+        // Job posting form
+        submitJobBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // In a real app, validate the form and send data to a server
+            const jobTitle = document.getElementById('job-title').value;
+            
+            if (!jobTitle) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Get all requirements
+            const requirementInputs = document.querySelectorAll('.requirement-input');
+            const requirements = Array.from(requirementInputs)
+                .map(input => input.value.trim())
+                .filter(value => value !== '');
+            
+            alert('Job posted successfully!');
+            
+            // Reset form
+            document.getElementById('post-job-form').reset();
+            
+            // Redirect to jobs page
+            showPage('jobs');
+        });
+        
+        // Add requirement field
+        addRequirementBtn.addEventListener('click', addRequirementField);
+        
+        // Job type filters
+        jobTypeFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                // Remove active class from all filters
+                jobTypeFilters.forEach(f => {
+                    f.classList.remove('active', 'bg-primary/10', 'dark:bg-primary/20', 'text-primary', 'dark:text-primary-light');
+                    f.classList.add('bg-gray-100', 'dark:bg-gray-700');
+                });
+                
+                // Add active class to clicked filter
+                filter.classList.add('active', 'bg-primary/10', 'dark:bg-primary/20', 'text-primary', 'dark:text-primary-light');
+                filter.classList.remove('bg-gray-100', 'dark:bg-gray-700');
+                
+                // Filter jobs
+                const filterText = filter.textContent.trim();
+                if (filterText === 'All Jobs') {
+                    renderJobs(jobsData);
+                } else {
+                    const filteredJobs = jobsData.filter(job => job.type === filterText);
+                    renderJobs(filteredJobs);
+                }
+            });
+        });
+        
+        // Modal close handlers
+        closeModal.addEventListener('click', closeApplicationModal);
+        cancelApplication.addEventListener('click', closeApplicationModal);
+        
+        // Submit application
+        submitApplication.addEventListener('click', () => {
+            const message = document.getElementById('application-message').value.trim();
+            if (!message) {
+                alert("Please enter an introduction message");
+                return;
+            }
+            
+            // In a real app, this would send the application to a server
+            closeApplicationModal();
+            
+            // For demonstration, we'll show the connection immediately
+            const worker = workersData[Math.floor(Math.random() * workersData.length)];
+            showPage('connection');
+            showConnectionDetails(worker);
+        });
+        
+        // Browse jobs button
+        browseJobsBtn.addEventListener('click', () => {
+            showPage('jobs');
+        });
+        
+        // Send message
+        sendMessage.addEventListener('click', () => {
+            const message = messageInput.value.trim();
+            if (!message) return;
+            
+            const messageEl = document.createElement('div');
+            messageEl.className = 'flex items-start gap-3 justify-end';
+            messageEl.innerHTML = `
+                <div class="bg-primary/10 dark:bg-primary/20 text-primary dark:text-primary-light rounded-lg px-4 py-2 max-w-[80%]">
+                    <p class="text-sm">${message}</p>
+                    <span class="text-xs text-primary/70 dark:text-primary-light/70 mt-1 block">Just now</span>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden flex-shrink-0 flex items-center justify-center">
+                    <i class="ri-user-line text-gray-500 dark:text-gray-400"></i>
+                </div>
+            `;
+            chatContainer.appendChild(messageEl);
+            
+            // Clear input
+            messageInput.value = '';
+            
+            // Auto scroll to bottom
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // Simulate reply after delay
+            setTimeout(() => {
+                const replyEl = document.createElement('div');
+                replyEl.className = 'flex items-start gap-3';
+                replyEl.innerHTML = `
+                    <div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+                        <img src="${currentConnection.image}" alt="${currentConnection.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="bg-gray-100 dark:bg-gray-700 rounded-lg px-4 py-2 max-w-[80%]">
+                        <p class="text-sm">Thank you for your message! I'm available for an interview at your convenience. Would you prefer a video call or in-person meeting?</p>
+                        <span class="text-xs text-gray-500 dark:text-gray-400 mt-1 block">Just now</span>
+                    </div>
+                `;
+                chatContainer.appendChild(replyEl);
+                
+                // Auto scroll to bottom
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 1500);
+        });
+        
+        // Enter key to send message
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage.click();
+            }
+        });
+        
+        // Initialize the application
+        renderJobs(jobsData);
+        
+        // Add initial requirement field
+        addRequirementField();
+        
+        // For demo purposes, show no connections initially
+        noConnections.classList.remove('hidden');
+        connectionDetails.classList.add('hidden');
+    </script>
+</body>
+</html>
